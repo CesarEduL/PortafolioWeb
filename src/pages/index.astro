@@ -34,7 +34,10 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft))
     </header>
     <main>
       <section class="hero">
-        <img class="sky" src={assetUrl("play/piura.png")} alt="" fetchpriority="high" />
+        <picture class="sky">
+          <source media="(prefers-reduced-motion: no-preference)" srcset={assetUrl("play/piura.webp")} />
+          <img src={assetUrl("play/piura-still.webp")} alt="" fetchpriority="high" />
+        </picture>
         <div class="shade"></div>
         <div class="intro">
           <div class="role"><span class="led"></span> ANDROID & FULL STACK</div>
