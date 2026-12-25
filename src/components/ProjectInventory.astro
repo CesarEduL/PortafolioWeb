@@ -1,0 +1,119 @@
+---
+import { siteConfig } from "../config/site";
+import { featuredProjects } from "../data/featured-projects";
+import { assetUrl } from "../lib/assets";
+import { routes } from "../lib/navigation";
+
+// Each entry points to one quadrant of the pixel-art inventory sheet.
+const sprites = new Map([
+  ["alertadolar", { type: "Android", x: 0, y: 0 }],
+  ["news-web-taller", { type: "Web", x: 1, y: 0 }],
+  ["chatbot-prueba", { type: "Python", x: 0, y: 1 }],
+  ["portafolio", { type: "Web", x: 1, y: 1 }],
+]);
+const projects = featuredProjects.flatMap(project => {
+  const sprite = sprites.get(project.id);
+  if (!sprite || project.enabled === false) return [];
+  const position = { "--sprite-x": -100 * sprite.x + "%", "--sprite-y": -100 * sprite.y + "%" };
+  return [{ ...project, position, category: sprite.type }];
+});
+const number = (n: number) => String(n).padStart(2, "0");
+const sheet = assetUrl("play/items.png");
+---
+
+{projects.length > 0 && (
+  <section id="proyectos" class="library">
+    <div class="lead">
+      <h2><span data-i18n="play.choose">Elige un proyecto</span><span class="gold">.</span></h2>
+      <div class="shortcuts">
+        <kbd>←</kbd><kbd>→</kbd><span data-i18n="play.change">Cambiar</span>
+        <kbd>Enter</kbd><span data-i18n="play.open">Abrir</span>
+      </div>
+      <div class="mono touch gold"><span data-counter>01</span> / {number(projects.length)}</div>
+    </div>
+    <div class="inventory">
+      {projects.map((project, i) => (
+        <button class="slot" aria-label={project.title} aria-pressed={i === 0} aria-controls={"project-" + project.id}>
+          <div class="sprite" style={project.position}><img src={sheet} alt="" loading="lazy" /></div>
+          <div class="meta">
+            <div class="num">{number(i + 1)} / {project.category}</div>
+            <strong>{project.title}</strong>
+          </div>
+        </button>
+      ))}
+    </div>
+    <div aria-live="polite">
+      {projects.map((project, i) => (
+        <article class="detail" id={"project-" + project.id} hidden={i !== 0}>
+          <div class="art"><div class="sprite" style={project.position}><img src={sheet} alt="" loading="lazy" /></div></div>
+          <div>
+            <div class="mono gold"><span data-i18n="play.project">Proyecto</span> {number(i + 1)} / {project.category}</div>
+            <h3>{project.title}</h3>
+            <p class="bilingual" data-i18n-es={project.description.es} data-i18n-en={project.description.en}>{project.description.es}</p>
+            <div class="stack">{project.stack.join(" · ")}</div>
+            <div class="links">
+              <a class="primary" href={siteConfig.githubUrl + "/" + project.githubRepo} target="_blank" rel="noopener">
+                <span data-i18n="play.code">Ver código</span> ↗
+              </a>
+              {project.demoUrl && (
+                <a class="plain" href={project.demoUrl} target="_blank" rel="noopener">
+                  <span data-i18n={project.demoUrl.endsWith(".apk") ? "projects.apk" : "projects.demo"}>Demo</span> ↗
+                </a>
+              )}
+              {project.isCurrentSite && <a class="plain" href="#inicio" data-i18n="projects.thisProject">Este proyecto</a>}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="controls">
+      <a href={routes.projects}><span data-i18n="sections.moreRepos">Más repositorios</span> →</a>
+      <div>
+        <button class="arrow" aria-label="Anterior" data-i18n-aria="projects.pagePrev">←</button>
+        <button class="arrow" aria-label="Siguiente" data-i18n-aria="projects.pageNext">→</button>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const library = document.querySelector<HTMLElement>(".library#proyectos");
+    if (!library) return;
+    const slots = Array.from(library.querySelectorAll<HTMLButtonElement>(".slot"));
+    const panels = library.querySelectorAll<HTMLElement>(".detail");
+    const counter = library.querySelector<HTMLElement>("[data-counter]")!;
+    const [previous, next] = library.querySelectorAll<HTMLButtonElement>(".arrow");
+    let current = 0;
+
+    function select(index: number) {
+      current = (index + slots.length) % slots.length;
+      slots.forEach((slot, i) => {
+        slot.setAttribute("aria-pressed", String(i === current));
+        panels[i].hidden = i !== current;
+      });
+      counter.textContent = String(current + 1).padStart(2, "0");
+    }
+
+    slots.forEach((slot, i) => {
+      slot.onclick = () => select(i);
+      slot.onkeydown = event => {
+        if (event.altKey || event.metaKey || event.ctrlKey) return;
+        if (event.key === "Enter") {
+          event.preventDefault();
+          select(i);
+          panels[i].querySelector("a")?.click();
+        }
+      };
+    });
+    previous.onclick = () => select(current - 1);
+    next.onclick = () => select(current + 1);
+    library.onkeydown = event => {
+      if (event.ctrlKey || event.altKey || event.metaKey) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      select(current + (event.key === "ArrowLeft" ? -1 : 1));
+      slots[current].focus();
+    };
+  });
+</script>

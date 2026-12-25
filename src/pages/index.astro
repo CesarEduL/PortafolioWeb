@@ -1,24 +1,117 @@
 ---
+import { getCollection } from "astro:content";
+import "../styles/play.css";
 import Layout from "../layouts/Layout.astro";
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
+import ProjectInventory from "../components/ProjectInventory.astro";
 import Skills from "../components/Skills.astro";
 import Contact from "../components/Contact.astro";
-import Footer from "../components/Footer.astro";
 import { siteConfig } from "../config/site";
+import { routes } from "../lib/navigation";
+import { assetUrl } from "../lib/assets";
+import { blogPostUrl } from "../lib/blog";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
 ---
 
 <Layout title={siteConfig.title}>
-  <Header transition:persist />
-  <main
-    class="flex-grow pt-24 pb-margin-desktop md:pb-32 px-margin-mobile md:px-margin-desktop w-full max-w-7xl mx-auto space-y-24 md:space-y-32"
-    transition:name="page-main"
-  >
-    <Hero />
-    <About />
-    <Skills />
-    <Contact />
-  </main>
-  <Footer transition:persist />
+  <div class="screen" id="inicio">
+    <header>
+      <a class="logo" href="#inicio" aria-label={siteConfig.name}>
+        CE<span>_</span><div class="hearts" aria-hidden="true">♥♥♥</div>
+      </a>
+      <nav id="play-nav">
+        <a href="#inicio" class="now" data-i18n="nav.home">Inicio</a>
+        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+        <a href={routes.experience} data-i18n="nav.experience">Experiencia</a>
+        <a href="#blog" data-i18n="nav.blog">Blog</a>
+        <a href={routes.stats} data-i18n="nav.stats">Estadísticas</a>
+      </nav>
+      <a class="get" href="#contacto"><span data-i18n="nav.contact">Contactar</span> ↗</a>
+      <button class="menu" aria-controls="play-nav" aria-expanded="false"><span data-i18n="play.menu">Menú</span> ≡</button>
+    </header>
+    <main>
+      <section class="hero">
+        <img class="sky" src={assetUrl("play/piura.png")} alt="" fetchpriority="high" />
+        <div class="shade"></div>
+        <div class="intro">
+          <div class="role"><span class="led"></span> ANDROID & FULL STACK</div>
+          <h1>Cesar<br />Eduardo<span class="gold">.</span></h1>
+          <p class="bio" data-i18n="play.bio">Desarrollo apps para Android y sitios web. Aquí puedes probar mis proyectos y leer cómo los construí.</p>
+          <div class="links">
+            <a class="primary" href="#proyectos">▶　<span data-i18n="hero.projects">Ver proyectos</span></a>
+            <a class="plain" href={siteConfig.cvUrl} download={siteConfig.cvUrl.endsWith(".pdf") ? "CV-Cesar-Eduardo.pdf" : undefined}>
+              <span data-i18n="hero.cv">Descargar CV</span> ↓
+            </a>
+          </div>
+        </div>
+        <div class="loc">PIURA, PERÚ　 /　 <span data-i18n="play.scene">ESCENA 01</span></div>
+      </section>
+      <div class="content">
+        <ProjectInventory />
+        <section class="profile" id="sobre-mi">
+          <div>
+            <div class="mono gold" data-i18n="play.player">Ficha de jugador</div>
+            <h2><span data-i18n="nav.about">Sobre mí</span>.</h2>
+          </div>
+          <div>
+            <p data-i18n="play.about">Estudio Ingeniería de Software en Piura, Perú. Desde 2022 desarrollo proyectos personales y académicos con Kotlin, Java, Vue, Nuxt, Node.js y Python.</p>
+            <div class="links">
+              <a class="plain gold" href={routes.experience}><span data-i18n="play.experience">Experiencia y certificados</span> →</a>
+              <a class="plain" href="#tecnologias"><span data-i18n="nav.tech">Tecnologías</span> →</a>
+            </div>
+          </div>
+        </section>
+        <Skills />
+        <section class="journal" id="blog">
+          <div class="lead">
+            <h2><span data-i18n="play.journal">Diario de desarrollo</span><span class="gold">.</span></h2>
+            <a class="plain" href={routes.blog}><span data-i18n="blog.viewAll">Ver todas las notas</span> →</a>
+          </div>
+          {posts.map(({ id, data }) => (
+            <a class="row" href={blogPostUrl(id)}>
+              <div class="mono">{data.tags[0] || data.pubDate.toISOString().slice(0,10)}</div>
+              <span>{data.title.replace(/^Nota para mí: /, "")}</span>
+              <b>→</b>
+            </a>
+          ))}
+        </section>
+        <Contact />
+      </div>
+    </main>
+    <footer>
+      <div class="mono">{siteConfig.name}　/　Piura, Perú</div>
+      <a href={siteConfig.githubUrl}>GitHub ↗</a>
+      <a href={siteConfig.linkedinUrl}>LinkedIn ↗</a>
+      <div class="prefs">
+        <button data-lang="es">ES</button>
+        <button data-lang="en">EN</button>
+        <button data-theme="light" data-i18n="theme.light">Claro</button>
+        <button data-theme="dark" data-i18n="theme.dark">Oscuro</button>
+      </div>
+      <a href="#inicio"><span data-i18n="nav.home">Inicio</span> ↑</a>
+    </footer>
+  </div>
 </Layout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const menu = document.querySelector<HTMLButtonElement>(".screen .menu");
+    if (!menu) return;
+    const header = menu.closest("header")!;
+    const toggleMenu = (open: boolean) => {
+      header.classList.toggle("expanded", open);
+      menu.setAttribute("aria-expanded", String(open));
+    }
+    menu.onclick = () => toggleMenu(!header.classList.contains("expanded"));
+    header.querySelectorAll("a").forEach(link => link.onclick = () => toggleMenu(false));
+    header.onkeydown = event => {
+      if (event.key === "Escape" && header.classList.contains("expanded")) {
+        toggleMenu(false);
+        menu.focus();
+      }
+    };
+  });
+</script>
