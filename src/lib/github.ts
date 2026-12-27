@@ -31,20 +31,20 @@ export function isProfileReadmeRepo(repo: GitHubRepo, username: string): boolean
   return repo.name.toLowerCase() === username.toLowerCase();
 }
 
-function isListableRepo(repo: GitHubRepo, username: string): boolean {
+export function isListableRepo(repo: GitHubRepo, username: string): boolean {
   if (repo.fork || repo.archived || repo.private) return false;
   if (isProfileReadmeRepo(repo, username)) return false;
   return true;
 }
 
-async function fetchAllUserRepos(username: string, headers: HeadersInit): Promise<GitHubRepo[]> {
+export async function fetchAllUserRepos(username: string, headers: HeadersInit = {}): Promise<GitHubRepo[]> {
   const all: GitHubRepo[] = [];
   let page = 1;
 
   while (page <= 10) {
     const response = await fetch(
       `https://api.github.com/users/${username}/repos?sort=updated&per_page=100&page=${page}`,
-      { headers },
+      { headers, signal: AbortSignal.timeout(8000) },
     );
 
     if (!response.ok) {

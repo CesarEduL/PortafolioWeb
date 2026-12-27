@@ -1,16 +1,12 @@
-@font-face  {
-  font-family: 'Jersey 10';
-  src: url('../assets/Jersey10.ttf') format('truetype');
-  font-weight: 400;
-  font-display: swap;
-}
-
 .screen {
   color: #fff3d6;
   font: 18px Arial,sans-serif;
   container-type: inline-size;
   background: #110c24;
   overflow: clip;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .screen a,.screen button {
@@ -36,7 +32,7 @@
   color: #ffc04b;
 }
 
-.screen header,.screen nav,.screen .role,.screen .shortcuts,.screen .lead,.screen .links,.screen .controls,.screen .row,.screen .get,.screen footer {
+.screen header,.screen header nav,.screen .role,.screen .shortcuts,.screen .lead,.screen .links,.screen .controls,.screen .row,.screen .get,.screen footer {
   display: flex;
   align-items: center;
 }
@@ -52,26 +48,12 @@
   background: #130d29;
 }
 
-.screen .logo {
-  font: 39px 'Jersey 10',monospace;
-  letter-spacing: 1px;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.screen .logo > span,.screen .gold {
+.screen .gold {
   color: #ffbf48;
 }
 
-.screen .hearts {
-  font: 24px Arial;
-  color: #ff6c67;
-  letter-spacing: 4px;
-}
-
-.screen nav {
-  gap: clamp(14px,2cqw,39px);
+.screen header nav {
+  gap: clamp(14px,1.8cqw,39px);
   color: #c6badf;
   font: bold 16px Arial;
 }
@@ -141,11 +123,11 @@
   box-shadow: 0 0 0 4px #224441;
 }
 
-.screen h1,.screen h2,.screen h3,.screen p {
+.screen .hero h1,.screen main:not(.play-page) :is(h2,h3,p) {
   margin: 0;
 }
 
-.screen h1 {
+.screen .hero h1 {
   font: normal 139px/.77 'Jersey 10',monospace;
   letter-spacing: -2px;
   color: #fff5de;
@@ -213,7 +195,7 @@
   margin-bottom: 24px;
 }
 
-.screen h2 {
+.screen main:not(.play-page) h2 {
   font: normal 58px/.98 'Jersey 10',monospace;
 }
 
@@ -400,6 +382,7 @@
 }
 
 .screen footer {
+  margin-top: auto;
   padding: 30px 6%;
   border-top: 2px solid #493768;
   background: #0c091a;
@@ -415,7 +398,7 @@
   .screen .inventory {
     grid-template-columns: 1fr 1fr;
   }
-  .screen nav {
+  .screen header nav {
     gap: 20px;
   }
   .screen .hero {
@@ -424,7 +407,7 @@
   .screen .intro {
     padding-top: 62px;
   }
-  .screen h1 {
+  .screen .hero h1 {
     font-size: 115px;
   }
   .screen .bio {
@@ -436,23 +419,18 @@
   }
 }
 
-@container (max-width:950px) {
+@container (max-width:1040px) {
   .screen header {
     height: 64px;
   }
-  .screen .logo {
-    font-size: 31px;
-  }
-  .screen .hearts {
-    font-size: 17px;
-  }
-  .screen nav,.screen .get,.screen .shortcuts,.screen .loc {
+  .screen header nav,.screen .get,.screen .shortcuts,.screen .loc {
     display: none;
   }
   .screen .menu,.screen .touch {
     display: block;
   }
   .screen .menu {
+    min-height: 44px;
     font: bold 15px 'Courier New';
   }
   .screen .hero {
@@ -484,7 +462,7 @@
     height: 8px;
     width: 8px;
   }
-  .screen h1 {
+  .screen .hero h1 {
     font-size: min(18cqw,97px);
     line-height: .85;
     margin: 18px 0;
@@ -509,7 +487,7 @@
   .screen .library,.screen .journal,.screen .profile {
     padding: 30px 0;
   }
-  .screen h2 {
+  .screen main:not(.play-page) h2 {
     font-size: 39px;
   }
   .screen .lead {
@@ -614,13 +592,13 @@
   transform: translateY(-4px);
 }
 
-@container (max-width:950px) {
+@container (max-width:1040px) {
   .screen header.expanded {
     flex-wrap: wrap;
     height: auto;
     padding: 16px 6%;
   }
-  .screen .expanded nav {
+  .screen header.expanded nav {
     display: flex;
     flex-direction: column;
     align-items: start;
@@ -629,7 +607,7 @@
     padding: 20px 0 8px;
     gap: 23px;
   }
-  .screen .expanded .get {
+  .screen header.expanded .get {
     display: block;
     order: 4;
     margin-top: 10px;

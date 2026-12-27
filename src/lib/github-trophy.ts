@@ -27,36 +27,3 @@ export function getGitHubTrophyUrl(username: string, hostIndex = 0): string {
 export function getGitHubTrophyFallbackUrls(username: string): string[] {
   return GITHUB_TROPHY_HOSTS.slice(1).map((_, index) => getGitHubTrophyUrl(username, index + 1));
 }
-
-/** Intenta obtener el SVG en build; si falla, devuelve URL remota + espejos. */
-export async function resolveGitHubTrophySrc(
-  username: string,
-): Promise<{ src: string; fallbacks: string[] }> {
-  const urls = GITHUB_TROPHY_HOSTS.map((_, index) => getGitHubTrophyUrl(username, index));
-
-  for (let index = 0; index < urls.length; index++) {
-    const url = urls[index];
-    try {
-      const response = await fetch(url, {
-        headers: { Accept: "image/svg+xml,text/plain,*/*" },
-        signal: AbortSignal.timeout(25_000),
-      });
-
-      if (!response.ok) continue;
-
-      const body = await response.text();
-      if (!body.trimStart().startsWith("<svg")) continue;
-
-      const encoded = Buffer.from(body, "utf-8").toString("base64");
-      return {
-        src: `data:image/svg+xml;base64,${encoded}`,
-        fallbacks: urls.filter((_, i) => i !== index),
-      };
-    } catch (error) {
-      console.warn(`[trophy] Error al obtener ${url}:`, error);
-    }
-  }
-
-  console.warn("[trophy] Usando URL remota; los espejos se probarán en el navegador.");
-  return { src: urls[0], fallbacks: urls.slice(1) };
-}

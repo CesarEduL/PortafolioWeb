@@ -41,16 +41,14 @@ import { ui } from "../i18n/ui";
       if (key && dict[key]) el.textContent = dict[key];
     });
 
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (key && dict[key]) el.setAttribute("placeholder", dict[key]);
+    });
+
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
       const key = el.getAttribute("data-i18n-aria");
       if (key && dict[key]) el.setAttribute("aria-label", dict[key]);
-    });
-
-    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-      const key = el.getAttribute("data-i18n-placeholder");
-      if (key && dict[key] && "placeholder" in el) {
-        el.placeholder = dict[key];
-      }
     });
 
     document.querySelectorAll(".bilingual").forEach((el) => {
@@ -61,11 +59,6 @@ import { ui } from "../i18n/ui";
     });
 
     setPrefActive("[data-lang]", lang, "data-lang");
-  }
-
-  function closePrefsMenu() {
-    document.getElementById("prefsMenu")?.classList.add("hidden");
-    document.getElementById("prefsMenuToggle")?.setAttribute("aria-expanded", "false");
   }
 
   let prefsAbort = null;
@@ -100,7 +93,6 @@ import { ui } from "../i18n/ui";
       (theme) => {
         localStorage.setItem(STORAGE_THEME, theme);
         applyTheme(theme);
-        closePrefsMenu();
       },
       signal,
     );
@@ -111,7 +103,6 @@ import { ui } from "../i18n/ui";
       (lang) => {
         localStorage.setItem(STORAGE_LANG, lang);
         applyLanguage(lang);
-        closePrefsMenu();
       },
       signal,
     );
@@ -119,5 +110,4 @@ import { ui } from "../i18n/ui";
 
   initPreferences();
   document.addEventListener("astro:page-load", initPreferences);
-  document.addEventListener("astro:before-swap", closePrefsMenu);
 </script>

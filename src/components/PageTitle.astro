@@ -1,0 +1,22 @@
+---
+import { ui, type UiKey } from "../i18n/ui";
+import { assetUrl } from "../lib/assets";
+
+interface Props {
+  label: UiKey;
+  subtitle?: UiKey;
+  icon: string;
+}
+
+const { label, subtitle, icon } = Astro.props;
+---
+
+<div class="game-title">
+  <img src={assetUrl("play/piura-still.webp")} alt="" />
+  <div>
+    <h1><span data-i18n={label}>{ui.es[label]}</span><span class="gold">.</span></h1>
+    {subtitle && <p data-i18n={subtitle}>{ui.es[subtitle]}</p>}
+    <slot />
+  </div>
+  <span class="material-symbols-outlined" aria-hidden="true">{icon}</span>
+</div>

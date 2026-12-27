@@ -1,0 +1,50 @@
+---
+import { assetUrl } from "../lib/assets";
+---
+
+<span class="pixel-logo" aria-hidden="true">
+  <img src={assetUrl("play/cesar-edul.png")} alt="" width="240" height="159" />
+  <span>CESAR EDUL<small>WEB DEVELOPER</small></span>
+</span>
+
+<style>
+  @font-face {
+    font-family: 'Jersey 10';
+    src: url('../assets/Jersey10.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  .pixel-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32em;
+    color: #fff3d6;
+    font: 400 clamp(23px, 2.1vw, 31px)/0.9 'Jersey 10', monospace;
+    white-space: nowrap;
+    text-shadow: 0 2px #593265;
+  }
+
+  .pixel-logo img {
+    width: 2.15em;
+    height: auto;
+    image-rendering: pixelated;
+  }
+
+  .pixel-logo small {
+    display: block;
+    margin-top: 4px;
+    color: #58f0ce;
+    font: bold 0.38em/1 'Courier New', monospace;
+    letter-spacing: 0.14em;
+  }
+
+  :global(html.light #mainNav) .pixel-logo {
+    color: #221735;
+    text-shadow: none;
+  }
+
+  :global(html.light #mainNav) .pixel-logo small {
+    color: #11675f;
+  }
+</style>

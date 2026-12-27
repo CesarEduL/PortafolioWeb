@@ -6,9 +6,6 @@ export const siteConfig = {
   /** Ícono de pestaña del navegador */
   faviconUrl:
     "https://res.cloudinary.com/drcphk36t/image/upload/q_auto/f_auto/v1780219303/logo_sin_fondo_circulo_qy2gjr.png",
-  /** Logo horizontal del header (reemplaza el texto del nombre) */
-  logoUrl:
-    "https://res.cloudinary.com/drcphk36t/image/upload/q_auto/f_auto/v1780220257/logo_completo_de_lado_sin_fondo_onijuz.png",
   /** Vista previa al compartir (WhatsApp, LinkedIn, X, etc.) */
   ogImageUrl:
     "https://res.cloudinary.com/drcphk36t/image/upload/q_auto/f_auto/v1780218404/imagen_2026-05-31_040642543_pxovz9.png",

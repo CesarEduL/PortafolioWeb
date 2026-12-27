@@ -1,7 +1,6 @@
 ---
+import "../styles/inner.css";
 import Layout from "./Layout.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
 import PageBack from "../components/PageBack.astro";
 import { routes } from "../lib/navigation";
 import type { UiKey } from "../i18n/ui";
@@ -17,16 +16,12 @@ const { title, showBack = true, backHref = routes.home, backLabelKey = "nav.home
 ---
 
 <Layout title={title}>
-  <Header transition:persist />
-  <main
-    class="flex-grow pt-20 pb-margin-desktop md:pb-28 px-margin-mobile md:px-margin-desktop w-full max-w-7xl mx-auto"
-  >
+  <main class="play-page">
     <div class="page-inner flex flex-col" transition:name="page-main">
       {showBack && <PageBack href={backHref} labelKey={backLabelKey} />}
-      <div class:list={["page-body flex flex-col gap-16 md:gap-20", showBack && "mt-md md:mt-lg"]}>
+      <div class:list={["page-body flex flex-col gap-12", showBack && "mt-md md:mt-lg"]}>
         <slot />
       </div>
     </div>
   </main>
-  <Footer transition:persist />
 </Layout>

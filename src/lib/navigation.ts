@@ -38,17 +38,11 @@ export interface NavLink {
   routeId?: RouteId;
 }
 
-/** Enlaces principales → páginas dedicadas. */
 export const navPrimary: NavLink[] = [
   { href: routes.home, key: "nav.home", routeId: "home" },
   { href: routes.projects, key: "nav.projects", routeId: "projects" },
+  { href: routes.about, key: "nav.about" },
   { href: routes.experience, key: "nav.experience", routeId: "experience" },
   { href: routes.blog, key: "nav.blog", routeId: "blog" },
-];
-
-/** Enlaces secundarios → anclas en inicio o página de stats. */
-export const navSecondary: NavLink[] = [
-  { href: routes.about, key: "nav.about" },
-  { href: routes.tech, key: "nav.tech" },
   { href: routes.stats, key: "nav.stats", routeId: "stats" },
 ];

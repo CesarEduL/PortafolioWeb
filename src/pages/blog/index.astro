@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import PageTitle from "../../components/PageTitle.astro";
 import PageLayout from "../../layouts/PageLayout.astro";
 import { siteConfig } from "../../config/site";
 import { blogPostUrl } from "../../lib/blog";
@@ -10,33 +11,87 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
 ---
 
 <PageLayout title={`Blog — ${siteConfig.name}`}>
-  <div class="max-w-4xl w-full">
-    <h1 class="font-display-lg text-display-lg text-text-primary mb-xl" data-i18n="sections.blog">Blog y notas</h1>
-
-    <div class="space-y-lg">
-      {
-        posts.map((post) => (
-          <article class="glass-panel p-lg rounded-2xl neon-border hover-lift">
-            <time class="font-code-sm text-code-sm text-secondary" datetime={post.data.pubDate.toISOString()}>
-              {post.data.pubDate.toLocaleDateString("es-PE", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </time>
-            <h2 class="font-body-bold text-2xl text-primary mt-sm mb-sm">
-              <a class="hover:underline" href={blogPostUrl(post.id)}>
-                {post.data.title}
-              </a>
-            </h2>
-            <p class="text-on-surface-variant mb-md">{post.data.description}</p>
-            <a class="btn-secondary text-sm inline-flex items-center gap-1" href={blogPostUrl(post.id)}>
-              <span data-i18n="blog.readMore">Leer más</span>
-              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-            </a>
-          </article>
-        ))
-      }
+  <PageTitle icon="menu_book" label="play.journal" subtitle="sections.blogSub" />
+  <section class="notebook">
+    <div class="search-line">
+      <label>
+        <span aria-hidden="true" class="material-symbols-outlined">search</span>
+        <input type="search" placeholder="Filtrar por título o tema" aria-label="Filtrar por título o tema"
+          data-i18n-placeholder="play.filter" data-i18n-aria="play.filter" />
+      </label>
+      <output class="kicker">{posts.length} / {posts.length}</output>
     </div>
-  </div>
+    {posts.map(({ id, data }) => (
+      <a href={blogPostUrl(id)} class="note">
+        <time datetime={data.pubDate.toISOString()}>{data.pubDate.toLocaleDateString("es-PE", {
+          day: "2-digit", month: "short", year: "numeric", timeZone: "UTC",
+        })}</time>
+        <div>
+          <h2>{data.title.replace(/^Nota para mí: /, "")}</h2>
+          <p>{data.description}</p>
+          <div class="topics">{data.tags.map(tag => <span>#{tag}</span>)}</div>
+        </div>
+        <b aria-hidden="true">→</b>
+      </a>
+    ))}
+    <p hidden data-i18n="play.empty">No hay notas que coincidan.</p>
+  </section>
 </PageLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const notebook = document.querySelector(".notebook");
+    if (!notebook) return;
+    const input = notebook.querySelector("input")!;
+    const notes = notebook.querySelectorAll<HTMLAnchorElement>(".note");
+    const normalize = (str: string) => str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const filter = () => {
+      const query = normalize(input.value.trim());
+      let count = 0;
+      notes.forEach(note => {
+        note.hidden = !normalize(note.textContent ?? "").includes(query);
+        if (!note.hidden) count++;
+      });
+      notebook.querySelector("output")!.textContent = count + " / " + notes.length;
+      notebook.querySelector("p[data-i18n]")!.hidden = count > 0;
+    };
+    input.oninput = filter;
+    filter();
+  });
+</script>
+
+<style>
+  .search-line, label, .topics { display: flex; align-items: center; gap: 14px; }
+  .search-line { justify-content: space-between; margin-bottom: 26px; }
+  label {
+    width: min(540px, 75%);
+    padding: 12px;
+    color: var(--mint);
+    border: 2px solid var(--line);
+    background: var(--panel);
+  }
+  label:focus-within { border-color: var(--mint); }
+  input { width: 100%; min-width: 0; background: transparent; color: var(--ink); outline: none; }
+  input::placeholder { color: var(--muted); }
+  .note:not([hidden]) {
+    display: grid;
+    grid-template-columns: 155px minmax(0,1fr) auto;
+    gap: 28px;
+    padding: 30px 12px;
+    border-top: 2px solid var(--line);
+    align-items: baseline;
+  }
+  .note:hover, .note:focus-visible { background: var(--panel); }
+  .note h2 { font: 400 clamp(32px, 3.2cqw, 46px)/1.04 'Jersey 10', monospace; margin: 0; }
+  .note b, time { color: var(--gold); }
+  time { font: bold 15px monospace; text-transform: uppercase; }
+  .topics { flex-wrap: wrap; margin-top: 14px; gap: 6px 18px; color: var(--mint); font: 14px monospace; }
+  @media (max-width: 720px) {
+    .note:not([hidden]) { grid-template-columns: 1fr auto; gap: 12px; padding: 22px 0; }
+    time { grid-column: 1 / -1; }
+    .search-line { gap: 8px; }
+    label { padding: 9px; gap: 6px; flex: 1; min-width: 0; }
+    .search-line output { white-space: nowrap; }
+    input { font-size: 16px; }
+  }
+</style>

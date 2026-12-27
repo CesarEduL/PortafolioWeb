@@ -18,19 +18,19 @@ const { Content } = await render(post);
 ---
 
 <PageLayout backHref={routes.blog} backLabelKey="nav.blog" title={`${post.data.title} — ${siteConfig.name}`}>
-  <div class="max-w-3xl w-full">
-    <article class="glass-panel p-xl rounded-2xl neon-border">
-      <time class="font-code-sm text-code-sm text-secondary" datetime={post.data.pubDate.toISOString()}>
+  <div class="reading">
+    <article class="game-panel">
+      <time class="kicker" datetime={post.data.pubDate.toISOString()}>
         {post.data.pubDate.toLocaleDateString("es-PE", {
           year: "numeric",
           month: "long",
           day: "numeric",
         })}
       </time>
-      <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg text-text-primary mt-sm mb-md">
+      <h1 class="post-heading">
         {post.data.title}
       </h1>
-      <p class="text-on-surface-variant mb-xl text-lg">{post.data.description}</p>
+      <p class="post-summary">{post.data.description}</p>
       <div class="prose-portfolio">
         <Content />
       </div>
@@ -39,22 +39,18 @@ const { Content } = await render(post);
 </PageLayout>
 
 <style>
-  .prose-portfolio :global(h2) {
-    @apply text-primary font-body-bold text-xl mt-xl mb-md;
-  }
-  .prose-portfolio :global(h3) {
-    @apply text-secondary font-body-bold text-lg mt-lg mb-sm;
-  }
-  .prose-portfolio :global(p) {
-    @apply text-on-surface-variant leading-relaxed mb-md;
-  }
-  .prose-portfolio :global(ul) {
-    @apply list-disc pl-lg text-on-surface-variant space-y-sm mb-md;
-  }
-  .prose-portfolio :global(a) {
-    @apply text-primary underline hover:text-primary-fixed-dim;
-  }
-  .prose-portfolio :global(code) {
-    @apply font-code-sm text-code-sm bg-surface-variant px-1 py-0.5 rounded;
-  }
+  .reading { width: min(100%, 870px); margin: auto; }
+  .reading article { padding: clamp(20px, 5vw, 64px); }
+  .reading .post-summary { font-size: 20px; margin-block: 22px 32px; padding-bottom: 24px; border-bottom: 2px solid var(--line); }
+  .prose-portfolio { font: 18px/1.75 Inter, sans-serif; overflow-wrap: anywhere; }
+  .prose-portfolio :global(h2), .prose-portfolio :global(h3) { margin: 38px 0 14px; font: bold 24px/1.3 Inter, sans-serif; color: var(--mint); }
+  .prose-portfolio :global(h3) { font-size: 20px; }
+  .prose-portfolio :global(p), .prose-portfolio :global(ul), .prose-portfolio :global(ol) { margin-bottom: 18px; }
+  .prose-portfolio :global(ul) { list-style: square; padding-left: 24px; }
+  .prose-portfolio :global(ol) { list-style: decimal; padding-left: 24px; }
+  .prose-portfolio :global(a) { text-decoration: underline; color: var(--gold); }
+  .prose-portfolio :global(code) { font-size: .88em; }
+  .prose-portfolio :global(pre) { padding: 18px; overflow: auto; margin: 20px 0; }
+  .prose-portfolio :global(table) { display: block; overflow: auto; }
+  .prose-portfolio :global(:is(td,th)) { padding: 10px; border: 1px solid var(--line); }
 </style>

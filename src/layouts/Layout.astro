@@ -1,5 +1,8 @@
 ---
 import "../styles/global.css";
+import "../styles/play.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 import { ViewTransitions } from "astro:transitions";
 import Analytics from "../components/Analytics.astro";
 import SitePreferences from "../components/SitePreferences.astro";
@@ -90,19 +93,11 @@ const ogImage = siteConfig.ogImageUrl;
   <body
     class="bg-background text-on-surface font-body-base antialiased min-h-screen flex flex-col relative overflow-x-hidden selection:bg-primary/30 selection:text-primary"
   >
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-[-1]">
-      <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[120px] animate-blob"></div>
-      <div
-        class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-secondary/10 blur-[120px] animate-blob animation-delay-2000"
-      >
-      </div>
-      <div
-        class="absolute top-[40%] left-[60%] w-[30%] h-[30%] rounded-full bg-tertiary/10 blur-[120px] animate-blob animation-delay-4000"
-      >
-      </div>
+    <div class="screen" id="inicio">
+      <Header />
+      <slot />
+      <Footer />
     </div>
-
-    <slot />
 
     <SitePreferences />
 
@@ -165,66 +160,13 @@ const ogImage = siteConfig.ogImageUrl;
         });
       }
 
-      function initScrollNav() {
-        const sections = document.querySelectorAll("section[id]");
-        const navLinks = document.querySelectorAll(".nav-desktop-link");
-
-        let current = "";
-        sections.forEach((section) => {
-          const sectionTop = (section as HTMLElement).offsetTop;
-          const sectionHeight = section.clientHeight;
-          if (window.pageYOffset >= sectionTop - sectionHeight / 3) {
-            current = section.getAttribute("id") ?? "";
-          }
-        });
-
-        navLinks.forEach((link) => {
-          link.classList.remove("text-primary", "nav-active");
-          link.classList.add("text-on-surface-variant");
-          if (link.getAttribute("href")?.includes(current) && current !== "") {
-            link.classList.remove("text-on-surface-variant");
-            link.classList.add("text-primary", "nav-active");
-          }
-        });
-
-        const nav = document.getElementById("mainNav");
-        if (nav) {
-          nav.classList.toggle("shadow-md", window.scrollY > 50);
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", () => {
-        initFadeInUp();
-        initScrollNav();
-        document.getElementById("inicio")?.classList.add("visible");
-      });
-
       document.addEventListener("astro:page-load", () => {
         initFadeInUp();
-        initScrollNav();
         scrollToTargetFromUrl();
       });
 
       window.addEventListener("hashchange", scrollToTargetFromUrl);
-      window.addEventListener("scroll", initScrollNav);
+
     </script>
   </body>
 </html>
-
-<style is:global>
-  .nav-active::after {
-    content: "";
-    position: absolute;
-    bottom: -0.25rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0.25rem;
-    height: 0.25rem;
-    background-color: #c3e6ff;
-    border-radius: 9999px;
-  }
-
-  html.light .nav-active::after {
-    background-color: #00658c;
-  }
-</style>

@@ -1,0 +1,154 @@
+.screen .play-page {
+  --panel: #1c1534;
+  --line: #50406b;
+  --ink: #fff3d6;
+  --muted: #c9bedf;
+  --gold: #ffbf48;
+  --mint: #70ffd2;
+  --depth: #080519;
+  color: var(--ink);
+  flex: 1;
+  padding: 32px 6% 100px;
+  font: 17px/1.55 Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+html.light .screen .play-page {
+  background: #fff3d6;
+  --panel: #fffaec;
+  --line: #a28bae;
+  --ink: #231738;
+  --muted: #57466c;
+  --gold: #9c4200;
+  --mint: #096355;
+  --depth: #dec9af;
+}
+
+.play-page .page-inner {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+}
+.screen .page-back {
+  color: var(--muted);
+  font: bold 14px 'Courier New', monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.screen .game-title {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(26px, 4cqw, 58px) 4%;
+  background: #160d35;
+  border: 2px solid #604882;
+  border-bottom: 4px solid #aa5774;
+  margin-bottom: 30px;
+  color: #fff3d6;
+}
+.game-title img, .game-title::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% 45%;
+  z-index: -2;
+}
+.game-title::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #11062e 5%, #11062ee8 41%, #11062fa8 64%, transparent 90%);
+}
+.screen .game-title > .material-symbols-outlined {
+  position: absolute;
+  right: 4%;
+  top: 18px;
+  font-size: 26px;
+  color: #ffca5b;
+  background: #1e1038;
+  border: 2px solid #74588d;
+  padding: 8px;
+  box-shadow: 4px 4px #130d26;
+}
+.screen .game-title h1, .screen .post-heading, .screen .game-heading {
+  font: 400 clamp(46px, 6.9cqw, 96px)/.92 'Jersey 10', monospace;
+  letter-spacing: -0.01em;
+  text-shadow: 0 4px #703671;
+  max-width: 76%;
+}
+.screen .post-heading {
+  max-width: none;
+  font-size: clamp(42px, 5cqw, 68px);
+  text-shadow: none;
+  margin-top: 20px;
+}
+.screen .game-heading {
+  font-size: clamp(38px, 4.4cqw, 61px);
+  text-shadow: none;
+  margin: 56px 0 26px;
+  max-width: none;
+}
+.screen .game-title p {
+  margin-top: 16px;
+  color: #fff3e5;
+  max-width: 66%;
+}
+.screen .game-title .gold { color: #ffbf48; }
+.screen .game-title a { color: #76ffcd; font-weight: bold; }
+.screen .game-panel {
+  background: var(--panel);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  box-shadow: 0 5px var(--depth);
+  padding: clamp(20px, 2.4cqw, 36px);
+  min-width: 0;
+}
+.screen .play-page .kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  text-transform: uppercase;
+  font: bold 14px/1.35 'Courier New', monospace;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+.screen .game-panel :is(h2, h3) {
+  font: 400 clamp(32px, 3.15cqw, 48px)/1 'Jersey 10', monospace;
+  margin: 18px 0 8px;
+}
+.screen .game-panel p, .screen .notebook p {
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.55;
+}
+.screen .play-page .game-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: #ffbc48;
+  color: #25142f;
+  font: bold 15px Arial, sans-serif;
+  box-shadow: inset 0 3px #ffde89, 0 4px #ae5424;
+  padding: 13px 16px;
+}
+.screen .play-page .game-action:hover { background: #ffda84; }
+.screen .play-page a:hover { color: var(--gold); }
+.screen .play-page a.game-action:hover { color: #241531; }
+.screen .play-page pre { max-width: 100%; }
+.screen .play-page .cert-modal-panel { border: 3px solid var(--line); }
+.screen .play-page .cert-modal-panel button { color: var(--gold); }
+.screen .play-page .cert-modal-panel > div:last-child { min-height: 0; height: 76dvh; }
+
+@container (max-width: 720px) {
+  .screen .play-page { padding-block: 22px 56px; font-size: 16px; }
+  .screen .game-title { padding: 28px 18px; margin-bottom: 24px; }
+  .screen .game-title::before { background: linear-gradient(90deg,#11062ff5,#11062fbb 75%,#11062f55); }
+  .screen .game-title p { max-width: 95%; }
+  .screen .game-title > .material-symbols-outlined { display: none; }
+  .screen .game-title h1 { font-size: clamp(35px, 10cqw, 50px); max-width: 100%; }
+  .screen .game-heading { margin: 34px 0 20px; }
+  .screen .play-page .kicker { font-size: 12px; }
+}
